@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>レオ｜ロケットを組んで、離島に通信を届ける</title>
+  <meta name="description" content="レオはロケットの組立から人工衛星の操縦までを体験できる3Dゲームです。飛行の仕組みと、最初の1分で試せる観測飛行を紹介します。">
+  <meta name="theme-color" content="#050914">
+  <meta property="og:title" content="レオ 第7版｜宇宙飛行ゲーム">
+  <meta property="og:description" content="ロケットを組んで、離島に通信を届ける。飛行の流れをゲーム画面で紹介します。">
+  <meta property="og:image" content="https://dev-yoshitani.github.io/leo-flight/about/orbit.jpg">
+  <meta property="og:url" content="https://dev-yoshitani.github.io/leo-flight/about/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="orbit.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    const requested = new URLSearchParams(location.search).get('lang');
+    if (requested === 'en' || (requested !== 'ja' && !navigator.language.startsWith('ja'))) {
+      document.documentElement.lang = 'en';
+      document.title = 'Leo | A spaceflight game about connecting remote islands';
+    }
+    document.documentElement.classList.add('js');
+  </script>
+</head>
+<body>
+  <div class="sky">
+    <header class="wrap">
+      <a id="home" href="../../"><span aria-hidden="true">←</span> <span class="ja">作品一覧</span><span class="en">All projects</span></a>
+      <nav aria-label="Language">
+        <a href="?lang=ja" hreflang="ja" lang="ja">JA</a>
+        <a href="?lang=en" hreflang="en" lang="en">EN</a>
+      </nav>
+    </header>
+    <div class="intro wrap">
+      <p class="label"><span class="ja">宇宙飛行ゲーム　／　第7版</span><span class="en">SPACEFLIGHT GAME　/　EDITION 7</span></p>
+      <h1><span class="ja">レオ</span><span class="en">Leo</span></h1>
+      <p class="tagline ja">自分で打ち上げた衛星で、<wbr>離島に通信を届けよう。</p>
+      <p class="tagline en">Build a rocket. Bring a remote island online.</p>
+      <p class="lead ja">島の診療所と遠くの医師をつなぐには、衛星を低く飛ばす必要があります。ところが、低く飛ぶほど空気抵抗は大きくなります。ロケットを組み、衛星を操って、8つの任務に挑む3Dゲームです。</p>
+      <p class="lead en">Fly low enough to connect an island clinic with a distant doctor, but watch out for drag as you descend. Eight missions take you from building a rocket to piloting a satellite.</p>
+      <div class="links">
+        <a class="play" href="../"><span class="ja">レオで遊ぶ</span><span class="en">Play in Japanese</span></a>
+        <a href="../遊び方.html"><span class="ja">操作ガイド</span><span class="en">Controls (JA)</span> ↗</a>
+      </div>
+    </div>
+  </div>
+  <main class="wrap">
+    <section class="tour">
+      <h2><span class="ja">組み立てから通信まで</span><span class="en">From assembly to first contact</span></h2>
+      <div class="stages" role="group" aria-labelledby="choose">
+        <p id="choose"><span class="ja">場面を選んで、ゲーム画面を見てみよう。</span><span class="en">Select a stage to see it in the game.</span></p>
+        <input type="radio" name="step" id="build" checked>
+        <label for="build"><span>01</span><span class="ja">組立</span><span class="en">Build</span></label>
+        <article>
+          <a href="build.jpg"><img src="build.jpg" width="1366" height="768" alt="機体の下端にエンジンを取り付けた組立画面 / Rocket assembly"></a>
+          <div>
+            <h3 class="ja">まっすぐ飛ぶ機体を作る</h3><h3 class="en">Make it fly straight</h3>
+            <p class="ja">「はじめる」→「組み立てる」で最初の任務が始まります。棚の「1段目エンジン」を機体の下端へドラッグしましょう。目標は高度100&nbsp;kmです。</p>
+            <p class="en">Choose はじめる to start the first mission. Drag the first-stage engine (1段目エンジン) from the shelf to the bottom of the rocket. Your first target is 100 km.</p>
+            <p class="ja">エンジンの力を示す橙の矢印が、白黒の丸を通るか確認します。丸は機体の重心。矢印がそこからずれると、点火したときに機体が回り始めます。</p>
+            <p class="en">Check that the orange thrust arrow runs through the black-and-white center of mass. If it misses, the engine will turn the rocket as it pushes.</p>
+          </div>
+        </article>
+        <input type="radio" name="step" id="launch">
+        <label for="launch"><span>02</span><span class="ja">打上げ</span><span class="en">Launch</span></label>
+        <article>
+          <a href="launch.jpg"><img src="launch.jpg" width="1366" height="768" alt="発射台を離れたロケットと予測軌道 / Liftoff and projected flight path"></a>
+          <div>
+            <h3 class="ja">宇宙に届いたら、次は軌道へ</h3><h3 class="en">Reaching space is only the start</h3>
+            <p class="ja">最初の任務は真上に飛べば達成できます。でも、そのままエンジンを止めると、ロケットはやがて地上に戻ってきます。</p>
+            <p class="en">Flying straight up is enough for the first mission. Cut the engine, though, and the rocket will eventually fall back to the ground.</p>
+            <p class="ja">任務2では機体を東へ傾けて横向きに加速します。目標は高度160〜300&nbsp;kmの軌道です。「エンジンを止める」と表示されたら噴射を止め、衛星を放しましょう。</p>
+            <p class="en">In mission two, tilt east to build up sideways speed. Watch the projected path and cut thrust when the satellite can circle Earth between 160 and 300 km.</p>
+          </div>
+        </article>
+        <input type="radio" name="step" id="thrust">
+        <label for="thrust"><span>03</span><span class="ja">推進</span><span class="en">Thrust</span></label>
+        <article>
+          <a href="../docs/試験台.png"><img src="../docs/試験台.png" width="1366" height="768" alt="小型ホール推進器の試験台と放電電流 / Hall thruster test bench"></a>
+          <div>
+            <h3 class="ja">電気で衛星を押し上げる</h3><h3 class="en">Stay aloft on electric power</h3>
+            <p class="ja">低い軌道には薄い空気があり、衛星は抵抗を受けて高度を失います。そこで、電気の力でキセノンを加速して噴き出す推進器を使います。</p>
+            <p class="en">Traces of air slow the satellite down in low orbit. An electric thruster accelerates and expels xenon ions to make up for the lost speed.</p>
+            <p class="ja">表紙の「推進器の試験台」ではガスの量、電圧、磁石の強さを変えられます。最初の課題は、消費電力を700 W以内に抑えながら35 mN以上の推力を出すことです。</p>
+            <p class="en">Open 推進器の試験台 on the title screen to adjust gas flow, voltage and magnetic field. The first challenge is to produce at least 35 mN of thrust on 700 W or less.</p>
+          </div>
+        </article>
+        <input type="radio" name="step" id="relay">
+        <label for="relay"><span>04</span><span class="ja">通信</span><span class="en">Relay</span></label>
+        <article>
+          <a href="../docs/通信.png"><img src="../docs/通信.png" width="1366" height="768" alt="衛星から診療所まで緑の線がつながった通信画面 / Tracking the clinic from orbit"></a>
+          <div>
+            <h3 class="ja">どこまで低く飛ぶ？</h3><h3 class="en">How low should you fly?</h3>
+            <p class="ja">任務4「離島の診療所」で小さな端末の電波が届くのは、高度約205 kmまで。低く飛ぶほど通信は速くなりますが、空気抵抗も増えます。ゲームでは120 kmまで下がると衛星が燃え尽きます。</p>
+            <p class="en">In mission four, the clinic’s signal reaches about 205 km. Flying lower speeds up the link but increases drag. In the game, reaching 120 km means burning up.</p>
+            <p class="ja">衛星から地上の光点へ線を引き、そのまま追えば通信速度は最大2.6倍。追尾にも噴射にも電力が必要です。次に上昇する分の電池を残せますか？</p>
+            <p class="en">Drag from the satellite to the ground beacon and follow it to boost the data rate by up to 2.6×. Tracking and thrust both drain the battery. Can you save enough power to climb again?</p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="practice">
+      <div>
+        <p class="label"><span class="ja">最初の1分</span><span class="en">YOUR FIRST MINUTE</span></p>
+        <h2><span class="ja">まずは輪をくぐろう</span><span class="en">Fly through the rings</span></h2>
+        <p class="ja">組立を飛ばして操縦を試すなら、表紙で「軌道で遊ぶ」→「観測」を選びます。最初に動かすまで時間は進みません。</p>
+        <p class="en">To try flying before building a rocket, choose 軌道で遊ぶ and then 観測 on the title screen. The clock waits for your first move.</p>
+        <p class="ja">橙の◇を緑の輪に重ねて離します。上下で高さ、左右で到着時刻を調整できます。ゲーム内の3日間を飛び切り、6つの輪のうち4つを通れば成功です。</p>
+        <p class="en">Drag the orange diamond onto the green ring and release. Move vertically to set altitude and horizontally to set timing. Fly for three game days and pass through four of the six rings to win.</p>
+        <a class="play" href="../"><span class="ja">レオで遊ぶ</span><span class="en">Play in Japanese</span></a>
+      </div>
+      <a href="../docs/観測.png"><img src="../docs/観測.png" loading="lazy" width="1366" height="768" alt="橙のひし形と緑の輪が重なる観測画面 / Aligning the diamond and the observation ring"></a>
+    </section>
+    <section class="notes">
+      <h2><span class="ja">ゲームの仕組み</span><span class="en">Inside the simulation</span></h2>
+      <p class="ja">レオは機体の重さや部品の位置から重心を求め、重力、エンジンの推力、空気の力で機体がどう動くかを計算します。飛行後は高度と電池残量のグラフを見比べられます。短いコースでは、途中まで時間を戻して別の操縦も試せます。</p>
+      <p class="en">Leo uses the mass and placement of parts to find the rocket’s center of mass, then models its motion under gravity, thrust and aerodynamic forces. After a flight, compare altitude with battery charge. On short courses, rewind and try a different maneuver.</p>
+      <p class="ja">軌道上の時間は遊びやすいように短縮しており、画面の1周がゲーム内の1日です。通信できる高度や機体の性能はゲーム用の設定です。</p>
+      <p class="en">One lap on screen represents a day in the game. The satellite’s performance and radio range are tuned for gameplay.</p>
+      <p class="ja">WebGL 2 対応ブラウザで遊べます。進捗はお使いのブラウザに保存されます。</p>
+      <p class="en">The game needs a WebGL 2 browser. Progress is saved locally in that browser.</p>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="https://github.com/dev-yoshitani/leo-flight">GitHub ↗</a>
+    <a href="../遊び方.html"><span class="ja">操作ガイド</span><span class="en">Controls (JA)</span> ↗</a>
+    <a href="https://github.com/dev-yoshitani/leo-flight/raw/refs/heads/main/Leo-v7.zip"><span class="ja">オフライン版</span><span class="en">Offline game</span> ↓</a>
+  </footer>
+  <script>
+    const lang = document.documentElement.lang;
+    document.querySelector('[hreflang="' + lang + '"]').setAttribute('aria-current', 'page');
+    document.querySelector('#home').search = '?lang=' + lang;
+  </script>
+</body>
+</html>

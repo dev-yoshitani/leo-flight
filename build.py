@@ -1,7 +1,8 @@
-"""Build the static site only from the reviewed game distribution."""
+"""Publish the reviewed game distribution and its illustrated introduction."""
 
 from hashlib import sha256
 from pathlib import Path
+from shutil import copyfile
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent
@@ -12,6 +13,7 @@ FILES = {
     "docs/観測.png", "docs/通信.png", "docs/再操縦.png",
     "docs/再操縦の結果.png", "docs/試験台.png", "docs/模型.png",
 }
+ABOUT = ("index.html", "style.css", "orbit.svg", "orbit.jpg", "build.jpg", "launch.jpg")
 
 
 def build():
@@ -28,6 +30,10 @@ def build():
             if name == "遊び方.html":
                 data = data.replace(b'href="Leo.html"', b'href="./"')
             target.write_bytes(data)
+
+    (site / "about").mkdir(exist_ok=True)
+    for name in ABOUT:
+        copyfile(ROOT / "about" / name, site / "about" / name)
 
 
 if __name__ == "__main__":

@@ -26,6 +26,8 @@ jobs:
           persist-credentials: false
       - name: Verify and unpack the game distribution
         run: python3 build.py
+      - name: Check introduction and game links
+        run: python3 -m unittest discover -s tests -v
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
